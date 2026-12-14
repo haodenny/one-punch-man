@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>《一拳超人 第三季》視覺圖</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif; background-color: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 20px 0; }
+        .card { background-color: #1e293b; color: white; width: 92%; max-width: 500px; border-radius: 18px; box-shadow: 0 25px 50px rgba(0,0,0,0.6); overflow: hidden; text-align: center; padding-bottom: 28px; transition: max-width 0.6s ease; }
+        .card.dual-mode { max-width: 820px; }
+        .card.gacha-shake { animation: cardImpact 0.55s ease-out; }
+        @keyframes cardImpact {
+            0% { transform: scale(0.98); box-shadow: 0 0 0px rgba(250, 204, 21, 0); }
+            30% { transform: scale(1.015); box-shadow: 0 0 45px rgba(250, 204, 21, 0.85); }
+            100% { transform: scale(1); box-shadow: 0 25px 50px rgba(0,0,0,0.6); }
+        }
+        .gallery-row { display: flex; flex-wrap: wrap; background-color: #020617; position: relative; overflow: hidden; }
+        .flash-beam { position: absolute; top: 0; left: -120%; width: 80%; height: 100%; background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.85) 50%, rgba(250, 204, 21, 0.6) 60%, transparent 80%); z-index: 10; pointer-events: none; }
+        .flash-beam.active { animation: sweepFlash 0.65s ease-out forwards; }
+        @keyframes sweepFlash { 0% { left: -120%; } 100% { left: 160%; } }
+        .photo-window { flex: 1 1 360px; height: 680px; overflow: hidden; position: relative; transition: height 0.7s ease; }
+        .photo-window.zoom-mode { height: 380px; border-right: 1px solid #334155; }
+        .photo-window img { width: 100%; height: auto; display: block; transform-origin: 0% 0%; transition: transform 0.85s cubic-bezier(0.25, 1, 0.5, 1); transform: scale(1) translate(0%, 0%); }
+        .solo-window { display: none; flex: 1 1 360px; height: 380px; overflow: hidden; position: relative; background-color: #0f172a; justify-content: center; align-items: center; }
+        .solo-window.active { display: flex; }
+        .solo-window img { width: 100%; height: 100%; object-fit: contain; display: block; transition: opacity 0.35s ease; }
+        .tag-label { display: none; position: absolute; top: 12px; left: 12px; background-color: rgba(15, 23, 42, 0.75); color: #f8fafc; font-size: 12px; padding: 4px 10px; border-radius: 6px; backdrop-filter: blur(4px); z-index: 2; }
+        .tag-label.show { display: block; }
+        h1 { color: #facc15; font-size: 25px; margin: 24px 0 12px; }
+        p { color: #cbd5e1; font-size: 15px; padding: 0 36px; line-height: 1.75; text-align: justify; min-height: 95px; margin: 0 0 18px; }
+        .btn-group { display: flex; justify-content: center; gap: 14px; margin-top: 8px; padding: 0 20px; }
+        .btn { padding: 12px 26px; background-color: royalblue; color: white; border: none; border-radius: 50px; font-size: 15px; font-weight: bold; cursor: pointer; transition: all 0.25s; box-shadow: 0 4px 15px rgba(65, 105, 225, 0.4); }
+        .btn:hover { background-color: #1d4ed8; transform: scale(1.05); }
+        .btn-secondary { background-color: #334155; box-shadow: none; }
+        .btn-secondary:hover { background-color: #475569; }
+    </style>
+</head>
+<body>
+    <div class="card" id="mainCard">
+        <div class="gallery-row">
+            <div class="flash-beam" id="flashBeam"></div>
+            <div class="photo-window" id="photoWindow">
+                <span class="tag-label" id="posterLabel">海報站位特寫</span>
+                <img id="heroPoster" src="opm.jpg" alt="一拳超人第三季視覺圖">
+            </div>
+            <div class="solo-window" id="soloWindow">
+                <span class="tag-label show">英雄檔案照</span>
+                <img id="heroSolo" src="1.jpg" alt="英雄個人獨照">
+            </div>
+        </div>
+        <h1 id="heroTitle">《一拳超人 第三季》視覺圖</h1>
+        <p id="heroDesc">集結英雄協會最頂尖的 S 級王牌、人氣偶像英雄與傳說中的最強男人埼玉老師！點擊下方右側的「隨機抽一位角色」藍色按鈕，伴隨抽卡閃光特效，左側視覺圖將自動推拉聚焦到該角色位置，右側同步揭曉他的專屬檔案照！</p>
+        <div class="btn-group">
+            <button class="btn btn-secondary" onclick="resetFullView()">⟲ 看完整海報</button>
+            <button class="btn" onclick="randomHero()">🎲 隨機抽一位角色</button>
+        </div>
+    </div>
+    <script>
+        const scenes = [
+            { title: "《一拳超人 第三季》視覺圖", desc: "集結英雄協會最頂尖的 S 級王牌、人氣偶像英雄與傳說中的最強男人埼玉老師！點擊下方右側的「隨機抽一位角色」藍色按鈕，伴隨抽卡閃光特效，左側視覺圖將自動推拉聚焦到該角色位置，右側同步揭曉他的專屬檔案照！", transform: "scale(1) translate(0%, 0%)", soloFile: "", isFull: true },
+            { title: "閃光弗萊士（S級第13位）", desc: "出身於神秘忍者村的頂尖高速劍士，擁有連眼神都無法捕捉的極致移動速度。他總是披著一襲純白披風、手持愛刀「瞬殺丸」，能在眨眼瞬間使出「閃光斬」解決成群怪人。雖然性格略顯高傲自負，但對自身速度與劍術有著絕對的自信與執著。", transform: "scale(2.3) translate(-50%, 0%)", soloFile: "1", isFull: false },
+            { title: "戰慄的龍卷（S級第2位）", desc: "擁有綠色捲髮與嬌小身軀的超能力少女，是英雄協會公認的最強最終王牌之一。她能僅憑念動力就輕鬆操縱整座城市的建築、甚至從宇宙召喚隕石轟擊敵人。雖然平時脾氣暴躁、嘴硬心軟且對妹妹吹雪有極強的保護欲，但面對怪人災害時從不手軟。", transform: "scale(2.2) translate(-25%, -4%)", soloFile: "2", isFull: false },
+            { title: "超合金黑光（S級第11位）", desc: "透過日復一日極限重量訓練打造出閃耀黑亮肌肉的鋼鐵巨漢，擁有全英雄協會首屈一指的物理防禦力與怪力。許多龍級怪人的猛烈攻擊打在他身上都像抓癢般毫髮無傷，絕招「超合金火箭炮」破壞力驚人，唯獨內心在遭遇真正挫折時較為脆弱。", transform: "scale(2.3) translate(-58%, -3%)", soloFile: "3", isFull: false },
+            { title: "性感囚犯（S級第17位）", desc: "平時主動待在監獄服刑、遇到怪人危機時便會破牆而出的熱血肌肉男。他自稱是「愛的戰士」，戰鬥時會變身為充滿愛情力量的「天使形態」，以連續重拳痛擊對手。雖然行為舉止常讓人冷汗直流，但在保護市民與同僚時卻格外可靠。", transform: "scale(2.2) translate(-52%, -13%)", soloFile: "4", isFull: false },
+            { title: "帥哥假面甜心（A級第1位）", desc: "兼具頂級偶像歌手、演員與模特兒身分的藍髮美男子，在民眾之間擁有極高人氣與影響力。他故意停留在 A 級第一位，只為把關不讓實力不足的人晉升 S 級。實際戰鬥風格極為冷酷果斷，力量與再生能力甚至凌駕於部分 S 級英雄之上。", transform: "scale(2.3) translate(-58%, -19%)", soloFile: "5", isFull: false },
+            { title: "地獄的吹雪（B級第1位）", desc: "戰慄的龍卷的親妹妹，擁有修長黑髮與高挑身材，率領著龐大的英雄派系「吹雪組」。雖然超能力規模不及姊姊，但她非常擅長將念動力精細化，使出「地獄嵐」等華麗招式。在認識埼玉後，她逐漸放下自卑與執念，展現出真正領袖的風範。", transform: "scale(2.2) translate(-25%, -23%)", soloFile: "6", isFull: false },
+            { title: "King（S級第7位）", desc: "左眼有著三道霸氣傷疤、被世人敬畏為「地表最強男人」的傳奇英雄。實際上他只是個愛打電動的普通宅男，因為多次陰錯陽差出現在埼玉擊敗怪人的現場而撿走所有功勞。每當緊張時狂跳的心跳聲會被敵人誤認為威壓感十足的「帝王引擎」。", transform: "scale(2.2) translate(-52%, -26%)", soloFile: "7", isFull: false },
+            { title: "殭屍俠（S級第8位）", desc: "身穿灰色風衣、雙手熟練操縱大口徑手槍與戰斧的冷靜偵探型英雄。他原本是進化之家的實驗體，擁有無論受到多嚴重的致命傷都能在短時間內完全重生的「不死之身」。雖然單發攻擊力不如其他 S 級，但憑藉無限體力能把強敵活活耗死。", transform: "scale(2.3) translate(-20%, -36%)", soloFile: "8", isFull: false },
+            { title: "豬神（S級第10位）", desc: "體型極度龐大、隨時隨地都在大口吃著零食的沉默英雄。他的核心能力是宛如無底洞般的驚人吞噬力與強酸消化系統，無論體型多巨大的毒物或怪人，他都能一口吞下肚並安全消化。個性溫和善良，總是在危急時刻默默守護隊友。", transform: "scale(2.3) translate(-2%, -44%)", soloFile: "9", isFull: false },
+            { title: "原子武士（S級第4位）", desc: "穿著傳統和服、嘴裡總是叼著一根牙籤的豪邁劍術大宗師，也是劍聖會的成員之一。他的成名絕技「原子斬」能在短短一秒內揮出超過百次斬擊，將眼前一切物體切得粉碎。性格重情重義，在見識過埼玉的實力後將他視為可敬的對手。", transform: "scale(2.3) translate(-12%, -48%)", soloFile: "10", isFull: false },
+            { title: "埼玉老師（禿頭披風俠）", desc: "本作靈魂主角，原本只是個失業上班族，經過三年「每天伏地挺身、仰臥起坐、深蹲各一百下加長跑十公里」的基礎鍛鍊後，突破生物限制器獲得了無敵力量。無論多恐怖的災害怪人都能被他一拳解決，平時最在意的是超市特賣會。", transform: "scale(2.0) translate(-46%, -36%)", soloFile: "11", isFull: false },
+            { title: "魔鬼改造人：傑諾斯（S級第14位）", desc: "為了追尋毀滅故鄉的暴走改造人而將全身機械化的帥氣青年，在親眼見證埼玉一拳秒殺怪人後便死心塌地拜師學藝。他搭載了博士研發的高火力焚燒砲與精密感測器，戰鬥時總是全力以赴，平時則是包辦所有家務並認真做筆記的忠實弟子。", transform: "scale(2.2) translate(-24%, -46%)", soloFile: "12", isFull: false },
+            { title: "銀色獠牙：邦古（S級第3位）", desc: "武術流派「流水岩碎拳」的一代宗師，雖然年事已高且平時看起來像個和藹可親的白髮老爺爺，但一旦擺出架式便能以柔克剛，將對手排山倒海的猛攻盡數反彈回去。他是少數從一開始就看穿埼玉深不可測實力的長輩，也是傑諾斯敬重的老師。", transform: "scale(2.2) translate(-10%, -62%)", soloFile: "13", isFull: false },
+            { title: "童帝（S級第5位）", desc: "年僅十歲卻擁有超越常人智慧的天才少年英雄，同時也是英雄協會作戰指揮的重要智囊。他總是背著一個裝滿各種變形機械、雷射傘、防護罩與巨大機器人「無畏巨人」的高科技書包，在戰場上冷靜分析局勢，用精妙發明彌補體格差距。", transform: "scale(2.3) translate(0%, -73%)", soloFile: "14", isFull: false }
+        ];
+        let currentIndex = 0;
+        function triggerGachaEffect() {
+            const card = document.getElementById("mainCard");
+            const beam = document.getElementById("flashBeam");
+            card.classList.remove("gacha-shake");
+            beam.classList.remove("active");
+            void card.offsetWidth;
+            card.classList.add("gacha-shake");
+            beam.classList.add("active");
+        }
+        function loadHeroImage(baseName) {
+            if (!baseName) return;
+            const soloImg = document.getElementById("heroSolo");
+            soloImg.style.opacity = "0.2";
+            soloImg.src = baseName + ".jpg";
+            soloImg.onerror = function() {
+                if (this.src.endsWith(".jpg")) this.src = baseName + ".png";
+                else if (this.src.endsWith(".png")) this.src = baseName + ".webp";
+            };
+            soloImg.onload = function() { soloImg.style.opacity = "1"; };
+        }
+        function applyScene(index) {
+            currentIndex = index;
+            const scene = scenes[currentIndex];
+            const card = document.getElementById("mainCard");
+            const photoWin = document.getElementById("photoWindow");
+            const soloWin = document.getElementById("soloWindow");
+            const posterLabel = document.getElementById("posterLabel");
+            if (scene.isFull) {
+                card.classList.remove("dual-mode");
+                photoWin.classList.remove("zoom-mode");
+                soloWin.classList.remove("active");
+                posterLabel.classList.remove("show");
+            } else {
+                card.classList.add("dual-mode");
+                photoWin.classList.add("zoom-mode");
+                soloWin.classList.add("active");
+                posterLabel.classList.add("show");
+                loadHeroImage(scene.soloFile);
+                triggerGachaEffect();
+            }
+            document.getElementById("heroPoster").style.transform = scene.transform;
+            document.getElementById("heroTitle").innerText = scene.title;
+            document.getElementById("heroDesc").innerText = scene.desc;
+        }
+        function randomHero() {
+            let randomIndex;
+            do { randomIndex = Math.floor(Math.random() * (scenes.length - 1)) + 1; } while (randomIndex === currentIndex);
+            applyScene(randomIndex);
+        }
+        function resetFullView() { applyScene(0); }
+    </script>
+</body>
+</html>
