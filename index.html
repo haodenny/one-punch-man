@@ -274,6 +274,33 @@
             document.getElementById("heroPoster").style.transform = scene.transform;
             document.getElementById("heroTitle").innerText = scene.title;
             document.getElementById("heroDesc").innerText = scene.desc;
+        }   
+        
+        function applyScene(index) {
+            currentIndex = index;
+            const scene = scenes[currentIndex];
+            const card = document.getElementById("mainCard");
+            const photoWin = document.getElementById("photoWindow");
+            const soloWin = document.getElementById("soloWindow");
+
+            if (scene.isFull) {
+                card.classList.remove("dual-mode");
+                photoWin.classList.remove("zoom-mode");
+                soloWin.classList.remove("active");
+            } else {
+                card.classList.add("dual-mode");
+                photoWin.classList.add("zoom-mode");
+                soloWin.classList.add("active");
+                loadHeroImage(scene.soloFile);
+                triggerGachaEffect();
+            }
+
+            document.getElementById("heroPoster").style.transform = scene.transform;
+            document.getElementById("heroTitle").innerText = scene.title;
+            document.getElementById("heroDesc").innerText = scene.desc;
+
+            // 每次點擊抽卡或回完整海報時，自動平滑捲動回到網頁最頂端
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function randomHero() {
