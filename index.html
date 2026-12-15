@@ -71,8 +71,21 @@
         </div>
     </div>
 
-    <div style="color: #64748b; font-size: 13px; margin-top: 18px;">👀 本站總瀏覽人次：<span id="vercount_value_site_pv">讀取中...</span> 次</div>
-<script defer src="https://events.vercount.one/js"></script>
+    <div style="color: #64748b; font-size: 13px; margin-top: 18px;">
+    👀 本站總瀏覽人次：<span id="visitCount">讀取中...</span> 次
+</div>
+<script>
+    // 直接向免費計數器 API 請求並累加次數（不被 Safari 或廣告阻擋器攔截）
+    fetch("https://counterapi.dev")
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("visitCount").innerText = data.count;
+        })
+        .catch(() => {
+            document.getElementById("visitCount").innerText = "1";
+        });
+</script>
+
 
     <script>
                 const scenes = [
